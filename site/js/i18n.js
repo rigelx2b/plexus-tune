@@ -52,6 +52,8 @@ export const TEXT = {
     javaN: 'Java {n} 이상',
     memExplain:
       '예상 필요량은 서버 종류 {base}GB + 모드 {mods}개 + 인원 {players}명으로 어림잡은 값이에요. 여유를 20% 더하고, PC에서 쓸 수 있는 {available}GB를 넘지 않게 맞췄어요.',
+    memExplainVanilla:
+      '예상 필요량은 서버 종류 {base}GB + 인원 {players}명으로 어림잡은 값이에요. 여유를 20% 더하고, PC에서 쓸 수 있는 {available}GB를 넘지 않게 맞췄어요.',
     memExplainNote: '어림값이에요. 실제로 돌려 보고 spark로 확인한 뒤 조정하는 게 가장 정확해요.',
     xmsLine: '시작할 때 {initial}GB, 최대 {heap}GB',
     copy: '복사',
@@ -186,6 +188,8 @@ export const TEXT = {
     javaN: 'Java {n}+',
     memExplain:
       'The estimate adds {base} GB for the server type, {mods} mods and {players} players. It adds 20% headroom and stays within the {available} GB this PC can spare.',
+    memExplainVanilla:
+      'The estimate adds {base} GB for the server type and {players} players. It adds 20% headroom and stays within the {available} GB this PC can spare.',
     memExplainNote: 'It is a rule of thumb. Run the server, check it with spark, then adjust.',
     xmsLine: 'Starts at {initial} GB, up to {heap} GB',
     copy: 'Copy',

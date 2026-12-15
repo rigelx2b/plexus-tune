@@ -124,7 +124,7 @@ function render() {
   );
   $('#s-mem').dataset.status = memory.status;
   $('#xms').textContent = t('xmsLine', { initial: memory.initial, heap: memory.heap });
-  $('#mem-explain').textContent = `${t('memExplain', {
+  $('#mem-explain').textContent = `${t(server.modded ? 'memExplain' : 'memExplainVanilla', {
     base: server.base,
     mods: input.mods,
     players: input.players,

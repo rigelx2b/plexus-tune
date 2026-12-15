@@ -582,6 +582,9 @@ details.box[open] summary::before,
   color: transparent;
   width: fit-content;
 }
+.stats dd {
+  font-size: 1.45rem;
+}
 .xms {
   margin: 0;
   font: 700 1rem/1.4 var(--pixel);
