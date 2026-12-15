@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서버 설정 도우미 · Server Tuner</title>
+<meta name="description" content="램, 인원, 모드 수를 넣으면 마인크래프트 서버의 JVM 옵션(Aikar)과 server.properties 추천값을 만들어 주는 도구. 브라우저 안에서만 계산해요.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="js/theme-init.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="step1">서버 정보</a>
+<header class="stage">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="me" d="M1 1h14v14H1z"/>
+        <path class="mf" d="M2 2h12v12H2z"/>
+        <path class="mh" d="M2 2h12v1H2z"/>
+        <path fill="#fff" fill-opacity=".55" d="M4 4h8v1H4zM4 8h8v1H4zM4 12h8v1H4z"/>
+        <path fill="#fff" d="M9 3h2v3H9zM5 7h2v3H5zM8 11h2v3H8z"/>
+      </svg>
+      <span data-i18n="title">서버 설정 도우미</span>
+    </a>
+    <div class="ctl">
+      <button type="button" class="btn ghost" id="lang-toggle" lang="en" data-i18n="langSwitch">English</button>
+      <button type="button" class="btn ghost icon" id="theme-toggle" aria-label="">
+        <svg class="i-sun" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM5 4h6v1h1v6h-1v1H5v-1H4V5h1z"/></svg>
+        <svg class="i-moon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 1h4v1H8v1H7v2H6v4h1v2h1v1h2v1h3v1h-1v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <h1 data-i18n="title">서버 설정 도우미</h1>
+    <p class="tagline" data-i18n="tagline">램, 인원, 모드 수만 넣으면 JVM 옵션과 server.properties 추천값을 바로 만들어 드려요.</p>
+    <p class="privacy"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 1h6v1h1v4h1v9H3V6h1V2h1zm1 2v3h4V3zM7 9h2v3H7z"/></svg><span data-i18n="privacy">모든 계산은 이 브라우저 안에서 해요. 아무것도 올리지 않아요.</span></p>
+  </div>
+</header>
+
+<main class="wrap layout" id="main">
+  <section class="panel side" id="s-form" aria-labelledby="h-form">
+    <h2 id="h-form"><span class="num">1</span><span data-i18n="step1">서버 정보</span></h2>
+    <form class="form" id="form" autocomplete="off">
+      <label class="field"><span data-i18n="fServer">서버 종류</span>
+        <select name="server">
+          <option value="vanilla" data-i18n="sVanilla">바닐라</option>
+          <option value="paper" data-i18n="sPaper">Paper · Purpur · Spigot</option>
+          <option value="fabric" data-i18n="sFabric">Fabric · Quilt</option>
+          <option value="forge" data-i18n="sForge">Forge · NeoForge</option>
+          <option value="plexus" data-i18n="sPlexus">Plexus</option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="fVersion">마인크래프트 버전</span>
+        <select name="version" id="version"></select>
+      </label>
+      <div class="pair">
+        <label class="field"><span data-i18n="fRam">PC 전체 램 (GB)</span>
+          <input type="number" name="ramTotal" min="1" max="1024" step="1" inputmode="numeric">
+        </label>
+        <label class="field"><span data-i18n="fPlayers">동시 접속 인원 (많을 때)</span>
+          <input type="number" name="players" min="1" max="1000" step="1" inputmode="numeric">
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="shared"><span data-i18n="fShared">이 PC에서 게임도 같이 해요</span></label>
+      <label class="field" id="mods-field"><span data-i18n="fMods">모드 수</span>
+        <input type="number" name="mods" min="0" max="2000" step="1" inputmode="numeric">
+        <small class="note" data-i18n="fModsHint"></small>
+      </label>
+      <div class="pair">
+        <label class="field"><span data-i18n="fOs">운영체제</span>
+          <select name="os">
+            <option value="windows" data-i18n="oWindows">Windows</option>
+            <option value="linux" data-i18n="oLinux">Linux · macOS</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="fCpu">CPU</span>
+          <select name="cpu">
+            <option value="low" data-i18n="cLow"></option>
+            <option value="mid" data-i18n="cMid"></option>
+            <option value="high" data-i18n="cHigh"></option>
+          </select>
+        </label>
+      </div>
+      <div class="pair">
+        <label class="field"><span data-i18n="fNetwork">접속 방법</span>
+          <select name="network">
+            <option value="internet" data-i18n="nInternet"></option>
+            <option value="lan" data-i18n="nLan"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="fAudience">누가 들어오나요</span>
+          <select name="audience">
+            <option value="friends" data-i18n="aFriends"></option>
+            <option value="public" data-i18n="aPublic"></option>
+          </select>
+        </label>
+      </div>
+      <details class="adv">
+        <summary data-i18n="advanced">고급 설정</summary>
+        <label class="field"><span data-i18n="fGc">GC</span>
+          <select name="gc">
+            <option value="g1" data-i18n="gG1"></option>
+            <option value="zgc" data-i18n="gZgc"></option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="compactHeaders"><span data-i18n="fCompact"></span></label>
+        <label class="field" id="jar-field"><span data-i18n="fJar">서버 jar 파일 이름</span>
+          <input type="text" name="jar" maxlength="120" spellcheck="false">
+          <small class="note" id="jar-hint"></small>
+        </label>
+      </details>
+    </form>
+  </section>
+
+  <div class="results">
+    <section class="panel" id="s-mem" aria-labelledby="h-mem">
+      <h2 id="h-mem"><span class="num">2</span><span data-i18n="step2">메모리</span></h2>
+      <dl class="stats" id="stats"></dl>
+      <p class="xms" id="xms"></p>
+      <p class="note" id="mem-explain"></p>
+      <ul class="notes" id="mem-notes"></ul>
+    </section>
+
+    <section class="panel" id="s-flags" aria-labelledby="h-flags">
+      <h2 id="h-flags"><span class="num">3</span><span data-i18n="step3">JVM 옵션</span></h2>
+      <div class="codehead"><h3 data-i18n="flagsOneLine">한 줄 옵션</h3><button type="button" class="btn small" id="copy-flags" data-i18n="copy">복사</button></div>
+      <pre class="code" id="flags-line"></pre>
+      <h3 class="sub" data-i18n="filesTitle">바로 쓰는 파일</h3>
+      <div class="files" id="files"></div>
+      <details class="box why">
+        <summary><h3 data-i18n="whyTitle">옵션마다 하는 일</h3></summary>
+        <ul class="whylist" id="why"></ul>
+      </details>
+    </section>
+
+    <section class="panel" id="s-props" aria-labelledby="h-props">
+      <h2 id="h-props"><span class="num">4</span><span data-i18n="step4">server.properties</span></h2>
+      <p class="note" data-i18n="propsIntro"></p>
+      <div class="table-wrap">
+        <table class="props">
+          <thead><tr><th data-i18n="colKey">키</th><th data-i18n="colValue">추천값</th><th data-i18n="colDefault">기본값</th><th data-i18n="colWhy">이유</th></tr></thead>
+          <tbody id="prop-rows"></tbody>
+        </table>
+      </div>
+      <div class="row gap">
+        <button type="button" class="btn small" id="copy-props" data-i18n="copy">복사</button>
+        <button type="button" class="btn small ghost" id="dl-props" data-i18n="downloadSnippet">추천값만 받기</button>
+      </div>
+      <div class="box merge">
+        <h3 data-i18n="pasteTitle">지금 쓰는 server.properties에 합치기</h3>
+        <p class="note" data-i18n="pasteIntro"></p>
+        <textarea id="paste" rows="6" spellcheck="false" data-i18n-placeholder="pastePlaceholder"></textarea>
+        <div class="row gap">
+          <label class="btn small ghost"><input type="file" id="paste-file" accept=".properties,.txt,text/plain" hidden><span data-i18n="pickFile">파일 고르기</span></label>
+        </div>
+        <div id="merge-out" hidden>
+          <p class="mergeresult" id="merge-msg" aria-live="polite"></p>
+          <ul class="changes" id="merge-changes"></ul>
+          <div class="row gap">
+            <button type="button" class="btn cta" id="dl-merged" data-i18n="downloadMerged">합친 server.properties 받기</button>
+          </div>
+        </div>
+        <p class="note" data-i18n="restartNote"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="s-notes" aria-labelledby="h-notes">
+      <h2 id="h-notes"><span class="num">5</span><span data-i18n="notesTitle">확인할 것과 팁</span></h2>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><a href="https://plexusmc.net" data-i18n="footerProject">Plexus 프로젝트</a> · <span data-i18n="footerNote"></span></p>
+    <p class="legal" data-i18n="disclaimer"></p>
+  </div>
+</footer>
+</body>
+</html>
