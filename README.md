@@ -37,4 +37,8 @@ npm run serve       # http://localhost:8080
 - The heap estimate (`memoryPlan` in `tune.js`) is a rule of thumb from common hosting advice, not a measurement.
   The page says so and points to spark for checking.
 
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
